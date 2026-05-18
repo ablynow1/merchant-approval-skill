@@ -1,0 +1,166 @@
+{% comment %}
+  ============================================================================
+  Schema.org Product (JSON-LD) — Snippet Shopify Liquid
+  ============================================================================
+  Renderiza JSON-LD Product server-side, compatível com Google Merchant Center
+  e Rich Results de produto.
+
+  ONDE COLAR:
+    Online Store > Themes > [seu tema ativo] > Actions > Edit code
+
+    Opção A (mais limpa):
+      1. Em "Snippets", clique "Add a new snippet"
+      2. Nome: product-schema-jsonld
+      3. Cole TODO o conteúdo deste arquivo
+      4. Em "sections/main-product.liquid" (Dawn-based) OU "templates/product.liquid"
+         adicione no FINAL do arquivo:
+            {% render 'product-schema-jsonld', product: product %}
+
+    Opção B (direto na page de produto):
+      Cole o conteúdo deste arquivo no FINAL de
+      "sections/main-product.liquid" ou "templates/product.liquid"
+
+  POR QUE SERVER-SIDE:
+    Googlebot pode não executar JS. JSON-LD precisa estar no HTML inicial.
+
+  VALIDAR DEPOIS:
+    https://search.google.com/test/rich-results?url=https://usevelucci.com.br/products/SLUG
+
+  CAMPOS QUE DEPENDEM DE METAFIELDS (opcionais — funcionam sem):
+    - product.metafields.custom.gtin13   → GTIN-13 do produto (se tiver)
+    - product.metafields.custom.mpn      → MPN do fabricante (se tiver)
+  Para criar metafield: Settings > Custom data > Products > Add definition
+
+  IMPORTANTE PARA VELUCCI:
+    O bloco hasMerchantReturnPolicy abaixo está ATIVADO com 30 dias.
+    Só ATIVE depois de atualizar a página /policies/refund-policy para 30 dias
+    (item P0 #1 da auditoria). Caso contrário, Google detecta inconsistência
+    entre schema (30 dias) e página (7 dias) → suspende por Misrepresentation.
+  ============================================================================
+{% endcomment %}
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign product_url = shop.secure_url | append: product.url
+  assign main_image = current_variant.featured_image | default: product.featured_image
+
+  if current_variant.available
+    assign availability = 'InStock'
+  else
+    assign availability = 'OutOfStock'
+  endif
+
+  assign price_decimal = current_variant.price | divided_by: 100.0
+-%}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": {{ product.title | json }},
+  "description": {{ product.description | strip_html | strip_newlines | truncate: 4900 | json }},
+  "image": [
+    {%- for image in product.images limit: 10 -%}
+      "https:{{ image | image_url: width: 1200 }}"{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ],
+  "sku": {{ current_variant.sku | default: current_variant.id | json }},
+  {%- if product.metafields.custom.gtin13 != blank %}
+  "gtin13": {{ product.metafields.custom.gtin13 | json }},
+  {%- endif %}
+  {%- if product.metafields.custom.mpn != blank %}
+  "mpn": {{ product.metafields.custom.mpn | json }},
+  {%- endif %}
+  "brand": {
+    "@type": "Brand",
+    "name": {{ product.vendor | default: 'Velucci' | json }}
+  },
+  "category": {{ product.type | json }},
+  "url": {{ product_url | json }},
+  "offers": {
+    "@type": "Offer",
+    "url": {{ product_url | json }},
+    "priceCurrency": {{ shop.currency | json }},
+    "price": "{{ price_decimal | round: 2 }}",
+    "availability": "https://schema.org/{{ availability }}",
+    "itemCondition": "https://schema.org/NewCondition",
+    {%- if current_variant.compare_at_price > current_variant.price %}
+    "priceSpecification": {
+      "@type": "PriceSpecification",
+      "price": "{{ price_decimal | round: 2 }}",
+      "priceCurrency": {{ shop.currency | json }}
+    },
+    {%- endif %}
+    "seller": {
+      "@type": "Organization",
+      "name": "Loja Velucci",
+      "legalName": "61.291.802 LUANA CAROLINA MENDONCA DE LIMA",
+      "taxID": "61.291.802/0001-92"
+    },
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "BR",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 30,
+      "returnMethod": "https://schema.org/ReturnByMail",
+      "returnFees": "https://schema.org/FreeReturn"
+    },
+    "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingRate": {
+        "@type": "MonetaryAmount",
+        "value": "0",
+        "currency": "BRL"
+      },
+      "shippingDestination": {
+        "@type": "DefinedRegion",
+        "addressCountry": "BR"
+      },
+      "deliveryTime": {
+        "@type": "ShippingDeliveryTime",
+        "handlingTime": {
+          "@type": "QuantitativeValue",
+          "minValue": 1,
+          "maxValue": 2,
+          "unitCode": "DAY"
+        },
+        "transitTime": {
+          "@type": "QuantitativeValue",
+          "minValue": 8,
+          "maxValue": 20,
+          "unitCode": "DAY"
+        }
+      }
+    }
+  }
+  {%- if product.variants.size > 1 %},
+  "isVariantOf": {
+    "@type": "ProductGroup",
+    "productGroupID": "{{ product.id }}",
+    "name": {{ product.title | json }},
+    "variesBy": [
+      {%- for option in product.options -%}
+        {{ option | downcase | json }}{%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+    ],
+    "hasVariant": [
+      {%- for variant in product.variants -%}
+        {
+          "@type": "Product",
+          "sku": {{ variant.sku | default: variant.id | json }},
+          "name": {{ variant.title | json }},
+          "image": "https:{{ variant.featured_image | default: product.featured_image | image_url: width: 1200 }}",
+          "offers": {
+            "@type": "Offer",
+            "priceCurrency": {{ shop.currency | json }},
+            "price": "{{ variant.price | divided_by: 100.0 | round: 2 }}",
+            "availability": "https://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
+            "itemCondition": "https://schema.org/NewCondition"
+          }
+        }{%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+    ]
+  }
+  {%- endif %}
+}
+</script>

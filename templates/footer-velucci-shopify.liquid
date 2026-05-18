@@ -1,0 +1,114 @@
+{% comment %}
+  ============================================================================
+  Bloco Legal Velucci — Identidade do MEI no Rodapé
+  ============================================================================
+  Resolve item P0 #5 da auditoria:
+    - Razão social legal visível em todas as páginas
+    - Endereço completo com CEP
+    - CNPJ formatado
+    - NAP consistente com WHOIS, Cartão CNPJ e Página de Contato
+
+  ONDE COLAR (escolha 1 das 3 opções):
+
+  OPÇÃO A — Custom Liquid block (mais fácil, sem mexer em código):
+    1. Online Store > Themes > Customize
+    2. No menu superior, selecione "Footer"
+    3. Clique "Add block" > "Custom Liquid"
+    4. Cole TODO este arquivo no campo
+    5. Save
+
+  OPÇÃO B — Direto na section footer (mais limpo):
+    1. Online Store > Themes > Edit code
+    2. Sections > footer.liquid (ou footer-group.liquid em temas Dawn-based)
+    3. Cole este código ANTES de </footer> ou ANTES da última </div>
+    4. Save
+
+  OPÇÃO C — Snippet reutilizável:
+    1. Snippets > Add a new snippet > nome: footer-legal-velucci
+    2. Cole este conteúdo
+    3. Em footer.liquid, adicione: {% render 'footer-legal-velucci' %}
+
+  IMPORTANTE: este bloco NÃO substitui o footer existente — ele ADICIONA
+  o bloco legal ao rodapé. Os links de políticas que já existem permanecem.
+  ============================================================================
+{% endcomment %}
+
+<div class="velucci-legal" role="contentinfo" aria-label="Informações legais da loja">
+
+  <!-- Selos de pagamento -->
+  <div class="velucci-legal__payments">
+    <span class="velucci-legal__label">Formas de pagamento aceitas:</span>
+    <span class="velucci-legal__pay-list">Visa · Mastercard · Elo · American Express · Hipercard · Diners Club · Pix</span>
+  </div>
+
+  <!-- Selos de segurança -->
+  <div class="velucci-legal__trust">
+    <span>🔒 Site seguro · SSL HTTPS</span>
+    <span>·</span>
+    <span>📦 Devolução grátis em até 30 dias</span>
+    <span>·</span>
+    <a href="https://www.reclameaqui.com.br/empresa/loja-velucci/" target="_blank" rel="noopener noreferrer">
+      Reclame Aqui Verificado
+    </a>
+  </div>
+
+  <!-- Identidade legal — CRÍTICO para Google Merchant -->
+  <div class="velucci-legal__identity">
+    <p>
+      <strong>Loja Velucci</strong> — Razão Social:
+      <span itemprop="legalName">61.291.802 LUANA CAROLINA MENDONCA DE LIMA</span> (MEI)
+    </p>
+    <p>
+      CNPJ: <span itemprop="taxID">61.291.802/0001-92</span>
+    </p>
+    <p itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
+      <span itemprop="streetAddress">Praça Antônio Delfino, 110</span> —
+      <span itemprop="addressLocality">Fabrício, Uberaba</span>/<span itemprop="addressRegion">MG</span> —
+      CEP <span itemprop="postalCode">38067-230</span> —
+      <span itemprop="addressCountry" content="BR">Brasil</span>
+    </p>
+    <p>
+      <a href="mailto:suporte@usevelucci.com.br">suporte@usevelucci.com.br</a> ·
+      <a href="tel:+5534991214048">(34) 99121-4048</a> ·
+      <a href="https://wa.me/5534991214048" target="_blank" rel="noopener">WhatsApp</a>
+    </p>
+    <p class="velucci-legal__hours">
+      Atendimento: Segunda a Sexta, 09h às 18h (exceto feriados)
+    </p>
+    <p class="velucci-legal__copy">
+      © <span id="velucci-year">2026</span> Loja Velucci. Todos os direitos reservados.
+    </p>
+  </div>
+
+</div>
+
+<style>
+  .velucci-legal {
+    border-top: 1px solid rgba(0,0,0,.08);
+    padding: 24px 16px;
+    margin-top: 24px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.6;
+    color: inherit;
+  }
+  .velucci-legal a { color: inherit; text-decoration: underline; }
+  .velucci-legal a:hover { opacity: .7; }
+  .velucci-legal__payments,
+  .velucci-legal__trust {
+    margin-bottom: 16px;
+  }
+  .velucci-legal__trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .velucci-legal__label { font-weight: 600; margin-right: 8px; }
+  .velucci-legal__pay-list { font-weight: 500; }
+  .velucci-legal__identity p { margin: 4px 0; }
+  .velucci-legal__hours { opacity: .8; margin-top: 8px !important; }
+  .velucci-legal__copy { opacity: .7; margin-top: 12px !important; font-size: 12px; }
+  @media (max-width: 600px) {
+    .velucci-legal { font-size: 12px; padding: 16px 12px; }
+  }
+</style>
+
+<script>
+  document.getElementById('velucci-year').textContent = new Date().getFullYear();
+</script>

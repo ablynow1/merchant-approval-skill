@@ -1,0 +1,146 @@
+{
+  "_documentation": [
+    "Schema.org Product (JSON-LD) — TEMPLATE",
+    "Cole isso dentro de <script type='application/ld+json'> em CADA página de produto.",
+    "Renderize SERVER-SIDE. Googlebot pode não executar JS pós-load.",
+    "Valide em https://search.google.com/test/rich-results antes de publicar.",
+    "REGRAS CRÍTICAS:",
+    "  - 'availability' enum CASE-SENSITIVE: InStock | OutOfStock | PreOrder | BackOrder",
+    "  - 'itemCondition' CASE-SENSITIVE: NewCondition | RefurbishedCondition | UsedCondition",
+    "  - 'price' como string, sem símbolo de moeda, sem milhar (ex.: '799.90' não 'R$ 799,90' nem '799,90')",
+    "  - 'priceCurrency' ISO 4217 (BRL, USD, EUR)",
+    "  - 'gtin13' deve ser GTIN VÁLIDO. Se não tem, omita; nunca invente.",
+    "  - aggregateRating só se reviews forem REAIS (Google detecta fake; suspende conta)",
+    "REMOVA O CAMPO _documentation antes de usar em produção."
+  ],
+
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Tênis Nike Air Zoom Pegasus 41 Masculino Preto",
+  "image": [
+    "https://seudominio.com.br/img/produtos/pegasus-41-preto-1.jpg",
+    "https://seudominio.com.br/img/produtos/pegasus-41-preto-2.jpg",
+    "https://seudominio.com.br/img/produtos/pegasus-41-preto-3.jpg"
+  ],
+  "description": "Tênis Nike Air Zoom Pegasus 41 masculino, ideal para corrida diária. Cabedal em mesh respirável, entressola com tecnologia React, solado de borracha durável. Cor: Preto/Branco. Disponível nos tamanhos 38 a 44.",
+  "sku": "PEG-41-PRT-42",
+  "mpn": "FD2722-001",
+  "gtin13": "0196152001234",
+
+  "brand": {
+    "@type": "Brand",
+    "name": "Nike"
+  },
+
+  "manufacturer": {
+    "@type": "Organization",
+    "name": "Nike, Inc."
+  },
+
+  "category": "Calçados > Tênis > Corrida",
+
+  "offers": {
+    "@type": "Offer",
+    "url": "https://seudominio.com.br/produto/tenis-nike-pegasus-41-preto-42",
+    "priceCurrency": "BRL",
+    "price": "799.90",
+    "priceValidUntil": "2026-12-31",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition",
+    "seller": {
+      "@type": "Organization",
+      "name": "{{RAZÃO_SOCIAL}}",
+      "taxID": "{{CNPJ}}"
+    },
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "BR",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 30,
+      "returnMethod": "https://schema.org/ReturnByMail",
+      "returnFees": "https://schema.org/FreeReturn"
+    },
+    "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingRate": {
+        "@type": "MonetaryAmount",
+        "value": "0",
+        "currency": "BRL"
+      },
+      "shippingDestination": {
+        "@type": "DefinedRegion",
+        "addressCountry": "BR"
+      },
+      "deliveryTime": {
+        "@type": "ShippingDeliveryTime",
+        "handlingTime": {
+          "@type": "QuantitativeValue",
+          "minValue": 0,
+          "maxValue": 1,
+          "unitCode": "DAY"
+        },
+        "transitTime": {
+          "@type": "QuantitativeValue",
+          "minValue": 2,
+          "maxValue": 5,
+          "unitCode": "DAY"
+        }
+      }
+    }
+  },
+
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.8",
+    "reviewCount": "127",
+    "bestRating": "5",
+    "worstRating": "1"
+  },
+
+  "review": [
+    {
+      "@type": "Review",
+      "author": {
+        "@type": "Person",
+        "name": "Maria Silva"
+      },
+      "datePublished": "2026-04-15",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": "5",
+        "bestRating": "5"
+      },
+      "reviewBody": "Tênis confortável e leve. Excelente para corrida diária."
+    }
+  ],
+
+  "additionalProperty": [
+    {
+      "@type": "PropertyValue",
+      "name": "Cor",
+      "value": "Preto"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Tamanho",
+      "value": "42"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Material",
+      "value": "Mesh + Borracha"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Gênero",
+      "value": "Masculino"
+    }
+  ],
+
+  "isVariantOf": {
+    "@type": "ProductGroup",
+    "productGroupID": "PEG-41-PRT",
+    "name": "Tênis Nike Air Zoom Pegasus 41 Preto",
+    "variesBy": ["size"]
+  }
+}

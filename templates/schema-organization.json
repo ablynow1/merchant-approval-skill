@@ -1,0 +1,107 @@
+{
+  "_documentation": [
+    "Schema.org Organization (JSON-LD) — TEMPLATE",
+    "Cole isso no <head> da home E em todas as páginas (uma vez por página).",
+    "Reforça identidade do negócio para o crawler do Google.",
+    "Os dados aqui DEVEM bater 100% com:",
+    "  - GMC Business Information",
+    "  - Google Business Profile",
+    "  - Rodapé do site",
+    "  - WHOIS (na medida do possível)",
+    "  - Cartão CNPJ",
+    "REMOVA o campo _documentation antes de publicar."
+  ],
+
+  "@context": "https://schema.org",
+  "@type": "OnlineStore",
+  "name": "{{NOME_FANTASIA}}",
+  "legalName": "{{RAZÃO_SOCIAL}}",
+  "taxID": "{{CNPJ_FORMATADO}}",
+  "vatID": "{{CNPJ_FORMATADO}}",
+  "url": "https://seudominio.com.br",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://seudominio.com.br/img/logo.png",
+    "width": 600,
+    "height": 200
+  },
+  "image": "https://seudominio.com.br/img/og-default.jpg",
+  "description": "{{NOME_FANTASIA}} — {{descrição curta do que vende, em 1-2 linhas}}",
+  "foundingDate": "{{AAAA-MM-DD}}",
+  "telephone": "+55XXXXXXXXXXX",
+  "email": "contato@seudominio.com.br",
+
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "{{Rua X, 123, Sala 45}}",
+    "addressLocality": "{{Cidade}}",
+    "addressRegion": "{{UF}}",
+    "postalCode": "{{00000-000}}",
+    "addressCountry": "BR"
+  },
+
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "{{-23.550520}}",
+    "longitude": "{{-46.633308}}"
+  },
+
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:00",
+      "closes": "18:00"
+    }
+  ],
+
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "telephone": "+55XXXXXXXXXXX",
+      "contactType": "customer service",
+      "areaServed": "BR",
+      "availableLanguage": ["Portuguese"],
+      "hoursAvailable": "Mo-Fr 09:00-18:00"
+    },
+    {
+      "@type": "ContactPoint",
+      "telephone": "+55XXXXXXXXXXX",
+      "contactType": "sales",
+      "areaServed": "BR",
+      "availableLanguage": ["Portuguese"]
+    }
+  ],
+
+  "sameAs": [
+    "https://www.instagram.com/{{perfil}}",
+    "https://www.facebook.com/{{pagina}}",
+    "https://www.tiktok.com/@{{perfil}}",
+    "https://www.youtube.com/@{{canal}}",
+    "https://www.linkedin.com/company/{{empresa}}",
+    "https://www.reclameaqui.com.br/empresa/{{slug}}/"
+  ],
+
+  "paymentAccepted": [
+    "Credit Card",
+    "Debit Card",
+    "Pix",
+    "Boleto Bancário"
+  ],
+
+  "currenciesAccepted": "BRL",
+
+  "areaServed": {
+    "@type": "Country",
+    "name": "Brasil"
+  },
+
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://seudominio.com.br/busca?q={search_term_string}"
+    },
+    "query-input": "required name=search_term_string"
+  }
+}

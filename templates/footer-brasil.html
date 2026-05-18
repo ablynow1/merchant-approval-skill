@@ -1,0 +1,166 @@
+<!--
+  Footer padrão para e-commerce brasileiro — otimizado para Google Merchant Center.
+
+  REQUISITOS QUE ATENDE:
+  - Razão social + CNPJ visíveis (combate Inaccurate Site Information)
+  - Endereço físico completo (NAP)
+  - Múltiplos canais de contato (telefone + e-mail + WhatsApp)
+  - Links para todas as políticas obrigatórias
+  - Selos de pagamento e segurança
+  - Redes sociais com link real
+  - Schema.org Organization no rodapé
+
+  COLE EM TODAS AS PÁGINAS DO SITE.
+  Substitua {{...}} pelos dados reais.
+-->
+
+<footer class="site-footer" itemscope itemtype="https://schema.org/Organization">
+  <div class="footer-grid">
+
+    <!-- COLUNA 1: INSTITUCIONAL -->
+    <div class="footer-col">
+      <h4>Institucional</h4>
+      <ul>
+        <li><a href="/sobre">Sobre nós</a></li>
+        <li><a href="/lojas">Nossas lojas</a></li>
+        <li><a href="/blog">Blog</a></li>
+        <li><a href="/trabalhe-conosco">Trabalhe conosco</a></li>
+        <li><a href="/imprensa">Imprensa</a></li>
+      </ul>
+    </div>
+
+    <!-- COLUNA 2: ATENDIMENTO -->
+    <div class="footer-col">
+      <h4>Atendimento</h4>
+      <ul>
+        <li><a href="/contato">Fale conosco</a></li>
+        <li><a href="/faq">Perguntas Frequentes</a></li>
+        <li><a href="/como-comprar">Como comprar</a></li>
+        <li><a href="/rastrear">Rastrear pedido</a></li>
+        <li><a href="/minha-conta">Minha conta</a></li>
+      </ul>
+    </div>
+
+    <!-- COLUNA 3: POLÍTICAS -->
+    <div class="footer-col">
+      <h4>Políticas</h4>
+      <ul>
+        <li><a href="/politica-de-privacidade">Política de Privacidade</a></li>
+        <li><a href="/politica-de-cookies">Política de Cookies</a></li>
+        <li><a href="/politica-de-devolucao">Trocas e Devoluções</a></li>
+        <li><a href="/politica-de-envio">Política de Envio</a></li>
+        <li><a href="/termos-de-uso">Termos de Uso</a></li>
+      </ul>
+    </div>
+
+    <!-- COLUNA 4: CONTATO -->
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <ul class="contact-list">
+        <li>
+          <a href="mailto:contato@seudominio.com.br" itemprop="email">
+            ✉️ contato@seudominio.com.br
+          </a>
+        </li>
+        <li>
+          <a href="tel:+55XXXXXXXXXXX" itemprop="telephone">
+            📞 +55 (XX) XXXX-XXXX
+          </a>
+        </li>
+        <li>
+          <a href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener">
+            💬 WhatsApp: +55 (XX) XXXXX-XXXX
+          </a>
+        </li>
+        <li class="hours">🕐 Seg-Sex, 9h às 18h</li>
+      </ul>
+
+      <h5>Redes sociais</h5>
+      <ul class="social-list">
+        <li><a href="https://instagram.com/{{perfil}}" target="_blank" rel="noopener" itemprop="sameAs">Instagram</a></li>
+        <li><a href="https://facebook.com/{{pagina}}" target="_blank" rel="noopener" itemprop="sameAs">Facebook</a></li>
+        <li><a href="https://tiktok.com/@{{perfil}}" target="_blank" rel="noopener" itemprop="sameAs">TikTok</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- SELOS DE PAGAMENTO -->
+  <div class="footer-payments">
+    <h5>Formas de pagamento</h5>
+    <ul class="payment-icons">
+      <li><img src="/img/pay/visa.svg" alt="Visa"></li>
+      <li><img src="/img/pay/mastercard.svg" alt="Mastercard"></li>
+      <li><img src="/img/pay/elo.svg" alt="Elo"></li>
+      <li><img src="/img/pay/amex.svg" alt="American Express"></li>
+      <li><img src="/img/pay/hipercard.svg" alt="Hipercard"></li>
+      <li><img src="/img/pay/pix.svg" alt="Pix"></li>
+      <li><img src="/img/pay/boleto.svg" alt="Boleto"></li>
+    </ul>
+
+    <h5>Segurança</h5>
+    <ul class="security-icons">
+      <li><img src="/img/seg/ssl.svg" alt="Site seguro SSL"></li>
+      <li>
+        <a href="https://www.reclameaqui.com.br/empresa/{{slug}}/" target="_blank" rel="noopener">
+          <img src="/img/seg/reclame-aqui.svg" alt="Reclame Aqui Verificado">
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- DADOS DA EMPRESA (CRÍTICO PARA GMC) -->
+  <div class="footer-company">
+    <p class="company-info">
+      <strong itemprop="legalName">{{RAZÃO_SOCIAL}}</strong><br>
+      CNPJ: <span itemprop="taxID">{{XX.XXX.XXX/0001-XX}}</span><br>
+      <span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
+        <span itemprop="streetAddress">{{Rua X, 123 - Bairro}}</span> —
+        <span itemprop="addressLocality">{{Cidade}}</span>/<span itemprop="addressRegion">{{UF}}</span> —
+        CEP <span itemprop="postalCode">{{00000-000}}</span><br>
+        <span itemprop="addressCountry" content="BR">Brasil</span>
+      </span>
+    </p>
+
+    <p class="copyright">
+      © <span id="footer-year">2026</span> <span itemprop="name">{{NOME_FANTASIA}}</span>. Todos os direitos reservados.
+    </p>
+  </div>
+
+  <!-- Schema.org Organization (JSON-LD reforço) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "OnlineStore",
+    "name": "{{NOME_FANTASIA}}",
+    "legalName": "{{RAZÃO_SOCIAL}}",
+    "taxID": "{{XX.XXX.XXX/0001-XX}}",
+    "url": "https://seudominio.com.br",
+    "logo": "https://seudominio.com.br/img/logo.png",
+    "telephone": "+55XXXXXXXXXXX",
+    "email": "contato@seudominio.com.br",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "{{Rua X, 123 - Bairro}}",
+      "addressLocality": "{{Cidade}}",
+      "addressRegion": "{{UF}}",
+      "postalCode": "{{00000-000}}",
+      "addressCountry": "BR"
+    },
+    "sameAs": [
+      "https://instagram.com/{{perfil}}",
+      "https://facebook.com/{{pagina}}",
+      "https://tiktok.com/@{{perfil}}"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+55XXXXXXXXXXX",
+      "contactType": "customer service",
+      "areaServed": "BR",
+      "availableLanguage": "Portuguese"
+    }
+  }
+  </script>
+
+  <script>document.getElementById('footer-year').textContent = new Date().getFullYear();</script>
+</footer>

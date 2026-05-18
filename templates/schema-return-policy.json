@@ -1,0 +1,52 @@
+{
+  "_documentation": [
+    "Schema.org MerchantReturnPolicy (JSON-LD)",
+    "Cole na PÁGINA de política de devolução E também aninhado dentro do Offer de cada produto.",
+    "Fonte: https://developers.google.com/search/docs/appearance/structured-data/return-policy",
+    "REGRAS CRÍTICAS:",
+    "  - 'merchantReturnDays' >= 30 (Google exige mínimo 30)",
+    "  - 'returnPolicyCategory' enum: MerchantReturnFiniteReturnWindow | MerchantReturnUnlimitedWindow | MerchantReturnNotPermitted",
+    "  - 'returnMethod' enum: ReturnByMail | ReturnInStore | ReturnAtKiosk",
+    "  - 'returnFees' enum: FreeReturn | ReturnFeesCustomerResponsibility | ReturnShippingFees",
+    "REMOVA o campo _documentation antes de publicar."
+  ],
+
+  "@context": "https://schema.org",
+  "@type": "MerchantReturnPolicy",
+  "name": "Política de Devolução {{NOME_FANTASIA}}",
+  "url": "https://seudominio.com.br/politica-de-devolucao",
+  "applicableCountry": "BR",
+  "returnPolicyCountry": "BR",
+
+  "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+  "merchantReturnDays": 30,
+
+  "returnMethod": [
+    "https://schema.org/ReturnByMail"
+  ],
+
+  "returnFees": "https://schema.org/FreeReturn",
+
+  "returnShippingFeesAmount": {
+    "@type": "MonetaryAmount",
+    "value": "0",
+    "currency": "BRL"
+  },
+
+  "refundType": "https://schema.org/FullRefund",
+
+  "itemCondition": "https://schema.org/NewCondition",
+
+  "additionalProperty": [
+    {
+      "@type": "PropertyValue",
+      "name": "Direito de arrependimento (CDC)",
+      "value": "7 dias corridos a partir do recebimento, frete reverso por nossa conta"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Devolução por outros motivos",
+      "value": "30 dias a partir do recebimento, com produto em condições originais"
+    }
+  ]
+}

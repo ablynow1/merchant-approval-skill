@@ -1,0 +1,90 @@
+{% comment %}
+  ============================================================================
+  Schema.org OnlineStore (JSON-LD) — Velucci
+  ============================================================================
+  Resolve item P1 #12 da auditoria.
+  Reforça identidade do negócio no HTML inicial — Googlebot lê isso na primeira
+  passada, antes de qualquer JavaScript.
+
+  ONDE COLAR:
+    Online Store > Themes > Edit code
+    Layout > theme.liquid
+    Cole IMEDIATAMENTE ANTES de </head>
+
+  Renderiza UMA VEZ por página (não em produto-específico).
+  Bate com os dados de:
+    - Cartão CNPJ
+    - WHOIS (61.291.802 LUANA CAROLINA MENDONCA DE LIMA)
+    - Página /policies/contact-information
+    - Bloco legal do rodapé
+  ============================================================================
+{% endcomment %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "OnlineStore",
+  "name": "Loja Velucci",
+  "alternateName": "Velucci",
+  "legalName": "61.291.802 LUANA CAROLINA MENDONCA DE LIMA",
+  "taxID": "61.291.802/0001-92",
+  "vatID": "61.291.802/0001-92",
+  "url": "https://usevelucci.com.br",
+  "logo": "{{ shop.url }}{{ 'logo.png' | asset_url | strip }}",
+  "description": "Loja Velucci — bolsas, carteiras, mochilas e cintos femininos e masculinos. Moda e acessórios em couro com qualidade e entrega para todo o Brasil.",
+  "telephone": "+5534991214048",
+  "email": "suporte@usevelucci.com.br",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Praça Antônio Delfino, 110",
+    "addressLocality": "Uberaba",
+    "addressRegion": "MG",
+    "postalCode": "38067-230",
+    "addressCountry": "BR"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:00",
+      "closes": "18:00"
+    }
+  ],
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "telephone": "+5534991214048",
+      "contactType": "customer service",
+      "areaServed": "BR",
+      "availableLanguage": ["Portuguese"],
+      "hoursAvailable": "Mo-Fr 09:00-18:00"
+    }
+  ],
+  "sameAs": [
+    "https://www.instagram.com/use.velucci"
+  ],
+  "paymentAccepted": [
+    "Credit Card",
+    "Pix",
+    "Visa",
+    "Mastercard",
+    "American Express",
+    "Elo",
+    "Hipercard",
+    "Diners Club"
+  ],
+  "currenciesAccepted": "BRL",
+  "areaServed": {
+    "@type": "Country",
+    "name": "Brasil"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://usevelucci.com.br/search?q={search_term_string}"
+    },
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
